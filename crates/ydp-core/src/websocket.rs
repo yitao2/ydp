@@ -232,13 +232,15 @@ fn tls_config(options: &TlsOptions) -> Result<Arc<rustls::ClientConfig>> {
                 .map_err(|e| Error::with_source(ErrorKind::InvalidArgument, e))?;
         }
     }
-    let config = rustls::ClientConfig::builder_with_provider(Arc::new(
-        rustls::crypto::ring::default_provider(),
-    ))
-    .with_safe_default_protocol_versions()
-    .map_err(|e| Error::with_source(ErrorKind::InvalidArgument, e))?
-    .with_root_certificates(roots)
-    .with_no_client_auth();
+    // Keep the explicitly selected ring backend. Rustls deprecates this
+    // provider constructor because ring does not support post-quantum suites.
+    #[allow(deprecated)]
+    let provider = rustls::crypto::ring::default_provider();
+    let config = rustls::ClientConfig::builder_with_provider(Arc::new(provider))
+        .with_safe_default_protocol_versions()
+        .map_err(|e| Error::with_source(ErrorKind::InvalidArgument, e))?
+        .with_root_certificates(roots)
+        .with_no_client_auth();
     Ok(Arc::new(config))
 }
 

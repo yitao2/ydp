@@ -44,7 +44,7 @@ pub struct SourceMetadata {
 ///固定生成快照的只读元数据；所有字符串静态存储，无运行时加载或分配。
 pub const GENERATED_METADATA: GeneratedMetadata = GeneratedMetadata {
     generated_contract_version: 1,
-    generator_version: "0.1.0-alpha.2",
+    generator_version: "0.1.1",
     binding_package: "ydp_echo_tests",
     inputs: &[SourceMetadata {
         path: "echo.json",

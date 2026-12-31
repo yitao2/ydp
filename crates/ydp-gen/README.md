@@ -8,7 +8,7 @@ Generation performs no network access or online translation. Protocol
 descriptions retain their source-language text, while optional reviewed Chinese
 supplements can be supplied through the manifest.
 
-This is an early alpha release. Generator configuration and generated Rust APIs
-may change before the first stable release.
+This is a pre-1.0 release. Generator configuration and generated Rust APIs
+may change before 1.0.0.
 
 Licensed under the [MITNC-1.1](LICENSE).

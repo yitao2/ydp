@@ -8,8 +8,8 @@ The crate handles protocol commands, responses, events, flattened sessions, and
 WebSocket/TLS communication. Browser launching and higher-level browser
 automation semantics belong in applications or automation libraries.
 
-This is an early alpha release. APIs and the bundled protocol snapshot may
-change before the first stable release.
+This is a pre-1.0 release. APIs and the bundled protocol snapshot may change
+before 1.0.0.
 
 Licensed under the [MITNC-1.1](LICENSE). Generated bindings also retain the
 upstream Chromium protocol notice in [LICENSE.protocol](LICENSE.protocol).

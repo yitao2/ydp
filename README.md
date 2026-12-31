@@ -15,13 +15,13 @@ It provides generated bindings for a pinned Chromium protocol snapshot, a bounde
 
 ## Status
 
-The current release is `0.1.0-alpha.2`.
+The current release is `0.1.1`.
 
 The core protocol path, official bindings, custom protocol generation, WebSocket/TLS transport, Chromium integration, deterministic tests, and resource soak tests have been implemented and exercised on Linux.
 
-The project remains in alpha while long-running fuzzing, the complete performance matrix, external-host TLS validation, and final macOS/Windows validation are completed.
+This is a pre-1.0 release. Long-running fuzzing, the complete performance matrix, external-host TLS validation, and final macOS/Windows validation remain in progress.
 
-Alpha releases may change public APIs or update the bundled protocol snapshot.
+Public APIs and the bundled protocol snapshot may change before 1.0.0.
 
 ## Design goals
 
@@ -57,11 +57,11 @@ Alpha releases may change public APIs or update the bundled protocol snapshot.
 
 ```toml
 [dependencies]
-ydp = "=0.1.0-alpha.2"
+ydp = "=0.1.1"
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
 ```
 
-Using an exact version is recommended while the API is in alpha.
+An exact version is shown so builds use the documented release.
 
 ## Quick start
 
@@ -149,7 +149,7 @@ Typed APIs are recommended when generated bindings are available.
 Install the generator:
 
 ```console
-cargo install ydp-gen --version 0.1.0-alpha.2 --locked
+cargo install ydp-gen --version 0.1.1 --locked
 ```
 
 A minimal manifest:
@@ -199,7 +199,7 @@ Applications that already own a transport can depend directly on `ydp-core`:
 
 ```toml
 [dependencies]
-ydp-core = { version = "=0.1.0-alpha.2", default-features = false }
+ydp-core = { version = "=0.1.1", default-features = false }
 ```
 
 Implement the asynchronous `Transport`, `MessageReader`, and `MessageWriter` traits, then pass the transport to `Connection::from_transport`.

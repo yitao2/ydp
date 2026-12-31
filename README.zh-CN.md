@@ -15,13 +15,13 @@
 
 ## 项目状态
 
-当前版本为 `0.1.0-alpha.2`。
+当前版本为 `0.1.1`。
 
 核心协议链路、官方绑定、自定义协议生成、WebSocket/TLS、真实 Chromium 接入、确定性测试和资源 soak 已经在 Linux 上完成实现与验证。
 
-项目仍处于 alpha 阶段，正式版发布前还需完成长时间 fuzz、完整性能矩阵、异地主机 TLS 验收，以及最终的 macOS 和 Windows 验证。
+这是一个 1.0.0 之前的版本。长时间 fuzz、完整性能矩阵、异地主机 TLS 验收，以及最终的 macOS 和 Windows 验证仍在进行中。
 
-alpha 阶段可能调整公开 API 或更新内置协议快照。
+在 1.0.0 之前，公开 API 和内置协议快照仍可能调整。
 
 ## 设计目标
 
@@ -57,11 +57,11 @@ alpha 阶段可能调整公开 API 或更新内置协议快照。
 
 ```toml
 [dependencies]
-ydp = "=0.1.0-alpha.2"
+ydp = "=0.1.1"
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
 ```
 
-项目处于 alpha 阶段时，建议使用精确版本。
+示例使用精确版本，确保构建采用文档所对应的发布版本。
 
 ## 快速开始
 
@@ -149,7 +149,7 @@ fn subscribe(
 安装生成器：
 
 ```console
-cargo install ydp-gen --version 0.1.0-alpha.2 --locked
+cargo install ydp-gen --version 0.1.1 --locked
 ```
 
 最小 manifest：
@@ -199,7 +199,7 @@ ydp-gen diff \
 
 ```toml
 [dependencies]
-ydp-core = { version = "=0.1.0-alpha.2", default-features = false }
+ydp-core = { version = "=0.1.1", default-features = false }
 ```
 
 实现异步 `Transport`、`MessageReader` 和 `MessageWriter` trait，然后将 Transport 传给 `Connection::from_transport`。

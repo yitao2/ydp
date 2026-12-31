@@ -79,6 +79,12 @@ async fn bounded<T>(future: impl std::future::Future<Output = T>) -> T {
         .expect("本地协议交互应完成")
 }
 
+// Tests use the same explicitly selected ring backend as the runtime.
+#[allow(deprecated)]
+fn ring_provider() -> rustls::crypto::CryptoProvider {
+    rustls::crypto::ring::default_provider()
+}
+
 #[cfg(feature = "rustls")]
 #[allow(clippy::result_large_err)]
 fn validate_remote_authorization(
@@ -423,17 +429,17 @@ async fn tls_ca_hostname_and_pem_validation() {
             .unwrap();
             leaf_params.extended_key_usages = vec![rcgen::ExtendedKeyUsagePurpose::ServerAuth];
             let leaf = leaf_params.signed_by(&leaf_key, &issuer).unwrap();
-            let config = rustls::ServerConfig::builder_with_provider(std::sync::Arc::new(
-                rustls::crypto::ring::default_provider(),
-            ))
-            .with_safe_default_protocol_versions()
-            .unwrap()
-            .with_no_client_auth()
-            .with_single_cert(
-                vec![leaf.der().clone()],
-                rustls::pki_types::PrivatePkcs8KeyDer::from(leaf_key.serialize_der()).into(),
-            )
-            .unwrap();
+            let config =
+                rustls::ServerConfig::builder_with_provider(std::sync::Arc::new(ring_provider()))
+                    .with_safe_default_protocol_versions()
+                    .unwrap()
+                    .with_no_client_auth()
+                    .with_single_cert(
+                        vec![leaf.der().clone()],
+                        rustls::pki_types::PrivatePkcs8KeyDer::from(leaf_key.serialize_der())
+                            .into(),
+                    )
+                    .unwrap();
             let (listener, ws_url) = new_listener().await;
             let url = ws_url.replacen("ws:", "wss:", 1);
             let server = tokio::spawn(async move {
@@ -515,17 +521,16 @@ async fn non_loopback_tls_and_authorization_header() {
         let mut leaf_params = rcgen::CertificateParams::new(vec![host.clone()]).unwrap();
         leaf_params.extended_key_usages = vec![rcgen::ExtendedKeyUsagePurpose::ServerAuth];
         let leaf = leaf_params.signed_by(&leaf_key, &issuer).unwrap();
-        let config = rustls::ServerConfig::builder_with_provider(std::sync::Arc::new(
-            rustls::crypto::ring::default_provider(),
-        ))
-        .with_safe_default_protocol_versions()
-        .unwrap()
-        .with_no_client_auth()
-        .with_single_cert(
-            vec![leaf.der().clone()],
-            rustls::pki_types::PrivatePkcs8KeyDer::from(leaf_key.serialize_der()).into(),
-        )
-        .unwrap();
+        let config =
+            rustls::ServerConfig::builder_with_provider(std::sync::Arc::new(ring_provider()))
+                .with_safe_default_protocol_versions()
+                .unwrap()
+                .with_no_client_auth()
+                .with_single_cert(
+                    vec![leaf.der().clone()],
+                    rustls::pki_types::PrivatePkcs8KeyDer::from(leaf_key.serialize_der()).into(),
+                )
+                .unwrap();
         let listener = TcpListener::bind("0.0.0.0:0").await.unwrap();
         let port = listener.local_addr().unwrap().port();
         let server = tokio::spawn(async move {
