@@ -275,10 +275,8 @@ cargo test --workspace --doc --locked
 
 请不要创建 Pull Request。Bug 报告和兼容性问题可以通过 GitHub Issues 提交。
 
-MIT 许可证仍然允许第三方独立修改、再分发、创建 fork，以及直接用于商业项目。
-
 ## 许可证
 
-项目自身源码使用 [MIT License](LICENSE)。
+项目自身源码使用 [MITNC-1.1](LICENSE)。
 
 固定 Chromium 协议快照和生成绑定保留上游许可证及版权声明，详情见 [`protocol/official/LICENSE`](protocol/official/LICENSE)。

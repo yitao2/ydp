@@ -10,4 +10,4 @@ pages, frames, locators, retries, reconnection, or replay.
 
 This is an early alpha release. APIs may change before the first stable release.
 
-Licensed under the [MIT License](LICENSE).
+Licensed under the [MITNC-1.1](LICENSE).

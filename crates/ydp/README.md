@@ -11,5 +11,5 @@ automation semantics belong in applications or automation libraries.
 This is an early alpha release. APIs and the bundled protocol snapshot may
 change before the first stable release.
 
-Licensed under the [MIT License](LICENSE). Generated bindings also retain the
+Licensed under the [MITNC-1.1](LICENSE). Generated bindings also retain the
 upstream Chromium protocol notice in [LICENSE.protocol](LICENSE.protocol).

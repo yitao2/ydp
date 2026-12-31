@@ -275,10 +275,8 @@ This project does not accept pull requests.
 
 Please do not open a pull request. Bug reports and compatibility reports may be submitted through GitHub Issues.
 
-The MIT License still permits independent modification, redistribution, forks, and commercial use.
-
 ## License
 
-Project-owned source code is licensed under the [MIT License](LICENSE).
+Project-owned source code is licensed under [MITNC-1.1](LICENSE).
 
 The pinned Chromium protocol snapshot and generated bindings retain their upstream notices. See [`protocol/official/LICENSE`](protocol/official/LICENSE) for details.
