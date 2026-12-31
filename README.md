@@ -5,7 +5,7 @@
 [![Crates.io](https://img.shields.io/crates/v/ydp.svg)](https://crates.io/crates/ydp)
 [![Documentation](https://docs.rs/ydp/badge.svg)](https://docs.rs/ydp)
 [![CI](https://github.com/yitao2/ydp/actions/workflows/ci.yml/badge.svg)](https://github.com/yitao2/ydp/actions/workflows/ci.yml)
-[![License](https://img.shields.io/crates/l/ydp.svg)](LICENSE)
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-blue.svg)](LICENSE)
 
 `ydp` is a strongly typed, async-only Chrome DevTools Protocol communication library for Rust.
 
